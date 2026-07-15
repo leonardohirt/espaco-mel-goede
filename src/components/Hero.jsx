@@ -9,7 +9,7 @@ const Hero = () => {
     <section id="inicio" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
       {/* Background Image with Zoom & Fade in */}
       <motion.div 
-        className="absolute inset-0 bg-cover bg-center -z-20"
+        className="absolute inset-0 bg-cover bg-center z-0"
         style={{ backgroundImage: 'url("/hero-bg.jpg")' }}
         initial={{ scale: 1.1, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -17,7 +17,7 @@ const Hero = () => {
       />
       
       {/* Overlay - elegant black mist with gradient to bottom */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-[#121212] -z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#121212] z-10" />
 
       {/* Floating abstract decorative text */}
       <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 select-none pointer-events-none w-full hidden md:block text-center z-0">
@@ -26,7 +26,7 @@ const Hero = () => {
         </h2>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 text-center z-10 text-white flex flex-col items-center">
+      <div className="max-w-4xl mx-auto px-6 text-center relative z-20 text-white flex flex-col items-center">
         {/* Top Badges / Taglines */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}

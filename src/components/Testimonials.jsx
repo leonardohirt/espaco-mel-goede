@@ -31,21 +31,33 @@ const Testimonials = () => {
   ];
 
   return (
-    <section id="depoimentos" className="py-24 bg-[#f7f7f7] relative overflow-hidden">
-      {/* Background Graphic Accent */}
-      <div className="absolute top-10 left-10 text-gray-200 select-none pointer-events-none opacity-40">
-        <Quote className="w-40 h-40 transform -rotate-12" />
+    <section id="depoimentos" className="py-28 bg-[#FAF8F5] relative overflow-hidden border-t border-black/5">
+      
+      {/* Decorative vertical lines */}
+      <div className="absolute top-0 left-[8%] w-[1px] h-full bg-black/[0.02] hidden lg:block -z-0" />
+
+      {/* Background quote emblem */}
+      <div className="absolute top-12 left-12 text-gray-200/50 select-none pointer-events-none opacity-20 hidden lg:block">
+        <Quote className="w-56 h-56 transform -rotate-12" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <span className="w-8 h-[1px] bg-[#8ECAE6]" />
-            <span className="font-sans font-semibold text-xs tracking-widest text-[#8ECAE6] uppercase">Quem Compra Aprova</span>
-            <span className="w-8 h-[1px] bg-[#8ECAE6]" />
+        
+        {/* Header Section */}
+        <div className="text-center max-w-2xl mx-auto mb-20">
+          <div className="flex items-baseline justify-center gap-4 mb-4">
+            <span className="font-serif italic text-4xl md:text-5xl text-gray-300">04</span>
+            <div className="flex flex-col text-left">
+              <span className="font-montserrat font-bold text-[9px] tracking-[0.25em] text-[#8ECAE6] uppercase">
+                Voz das Clientes
+              </span>
+              <span className="font-serif font-bold text-lg text-black uppercase tracking-wider mt-1">
+                Depoimentos Reais
+              </span>
+            </div>
           </div>
-          <h2 className="font-montserrat font-bold text-3xl md:text-5xl uppercase tracking-tight text-black">
+          
+          <h2 className="font-serif font-bold text-4xl md:text-6xl text-black">
             Opinião das Nossas Clientes
           </h2>
         </div>
@@ -59,39 +71,41 @@ const Testimonials = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.8, ease: 'easeOut', delay: idx * 0.15 }}
-              className="bg-white p-8 md:p-10 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all duration-300 relative group"
+              className="bg-white p-10 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-xl transition-all duration-300 relative group"
             >
-              {/* Top Accent bar on hover */}
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-transparent group-hover:bg-[#F4A261] transition-colors duration-300" />
+              {/* Fine artistic orange indicator */}
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-transparent group-hover:bg-[#F4A261] transition-colors duration-300" />
               
               <div>
                 {/* Rating stars */}
-                <div className="flex gap-1 mb-6 text-[#F4A261]">
+                <div className="flex gap-1 mb-8 text-[#F4A261]">
                   {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
                 </div>
 
-                <h3 className="font-montserrat font-bold text-sm uppercase tracking-wider text-black mb-3">
+                <h3 className="font-serif font-bold text-lg text-black mb-4">
                   "{item.tagline}"
                 </h3>
 
-                <p className="font-sans font-light text-xs md:text-sm text-black/70 leading-relaxed italic mb-8">
+                <p className="font-sans font-light text-xs md:text-sm text-black/75 leading-relaxed italic mb-8">
                   {item.review}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between border-t border-gray-50 pt-6">
+              <div className="flex items-center justify-between border-t border-black/5 pt-6">
                 <div>
                   <h4 className="font-montserrat font-bold text-xs uppercase tracking-wider text-black">
                     {item.name}
                   </h4>
-                  <p className="font-sans text-[10px] text-black/40 uppercase tracking-widest mt-0.5">
+                  <p className="font-sans text-[9px] text-black/40 uppercase tracking-widest mt-1">
                     {item.location}
                   </p>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-[#8ECAE6]/10 flex items-center justify-center">
-                  <span className="font-montserrat font-bold text-xs text-[#8ECAE6]">
+                
+                {/* Circle Initial Monogram */}
+                <div className="w-8 h-8 rounded-full bg-[#8ECAE6]/10 flex items-center justify-center border border-[#8ECAE6]/20">
+                  <span className="font-serif italic text-xs font-semibold text-black/60">
                     {item.name[0]}
                   </span>
                 </div>

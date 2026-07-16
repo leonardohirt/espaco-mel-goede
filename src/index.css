@@ -1,71 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 @import "tailwindcss";
 
 @theme {
   --color-brand-blue: #8ECAE6;
   --color-brand-orange: #F4A261;
-  --color-dark-gray: #1a1a1a;
-  --color-light-gray: #f7f7f7;
+  --color-dark-gray: #121212;
+  --color-light-gray: #f4f3f0;
+  --color-alabaster: #FAF8F5;
   
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-montserrat: "Montserrat", sans-serif;
   --font-serif: "Playfair Display", serif;
+  --font-cursive: "Caveat", cursive;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: #FAF8F5;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #121212;
-  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #333333;
 }
 
-/* Smooth Scrolling */
+/* Smooth Scrolling & Base Styles */
 html {
   scroll-behavior: smooth;
-  background-color: #ffffff;
+  background-color: #FAF8F5;
   color: #121212;
 }
 
 body {
   font-family: var(--font-sans);
+  background-color: #FAF8F5;
   overflow-x: hidden;
   margin: 0;
 }
 
-/* Custom utilities for styling and aesthetics */
+/* Glassmorphism Navigation */
 .glass-nav {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(250, 248, 245, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Text stroke visual effects */
 .text-stroke {
-  -webkit-text-stroke: 1px rgba(18, 18, 18, 0.2);
+  -webkit-text-stroke: 1px rgba(18, 18, 18, 0.3);
   color: transparent;
 }
 
 .text-stroke-white {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
   color: transparent;
 }
 
-/* Hide default scrollbar on Masonry / Slider if needed */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Letreiro Marquee Infinito */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+/* Prevent image dragging in collage */
+img {
+  user-select: none;
+  -webkit-user-drag: none;
 }
